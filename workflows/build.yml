@@ -16,7 +16,10 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      # Installs Gradle itself, so the repo does not need gradlew / gradle/wrapper files.
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
 
       # Put pupcraft-patch-v2.zip in the repo root (one file, no 100-file limit). It is unzipped and applied here.
       - name: Apply patch zip if present
@@ -28,10 +31,13 @@ jobs:
             cp -r /tmp/patch/pupcraft-patch-v2/resources/. src/main/resources/
           fi
 
-      - name: Build
+      - name: Show project layout (helps debugging)
         run: |
-          chmod +x ./gradlew
-          ./gradlew build --no-daemon
+          ls -la
+          ls gradle.properties src/main 2>&1 || true
+
+      - name: Build
+        run: gradle build --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
