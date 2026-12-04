@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pupcraft:block/high_chair" },
+    "facing=east":  { "model": "pupcraft:block/high_chair", "y": 90 },
+    "facing=south": { "model": "pupcraft:block/high_chair", "y": 180 },
+    "facing=west":  { "model": "pupcraft:block/high_chair", "y": 270 }
+  }
+}

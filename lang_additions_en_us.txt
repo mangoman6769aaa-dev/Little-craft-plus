@@ -1,0 +1,26 @@
+Add these lines to assets/pupcraft/lang/en_us.json (mind the commas):
+
+  "block.pupcraft.high_chair": "High Chair",
+  "pupcraft.fluid.milk": "Milk",
+  "pupcraft.fluid.berry_juice": "Berry Juice",
+
+# clothing + bottle (paste into en_us.json)
+  "item.pupcraft.onesie_white": "White Onesie",
+  "item.pupcraft.onesie_pink": "Pink Onesie",
+  "item.pupcraft.onesie_blue": "Blue Onesie",
+  "item.pupcraft.onesie_yellow": "Yellow Onesie",
+  "item.pupcraft.onesie_mint": "Mint Onesie",
+  "item.pupcraft.onesie_lavender": "Lavender Onesie",
+  "item.pupcraft.onesie_creeper": "Creeper Onesie",
+  "item.pupcraft.onesie_stars": "Starry Night Onesie",
+  "item.pupcraft.onesie_stripes": "Striped Onesie",
+  "item.pupcraft.onesie_polka": "Polka Dot Onesie",
+  "item.pupcraft.onesie_cow": "Cow Print Onesie",
+  "item.pupcraft.dress_white": "White Dress",
+  "item.pupcraft.dress_pink": "Pink Dress",
+  "item.pupcraft.dress_blue": "Blue Dress",
+  "item.pupcraft.dress_yellow": "Yellow Dress",
+  "item.pupcraft.dress_lavender": "Lavender Dress",
+  "item.pupcraft.dress_mint": "Mint Dress",
+  "item.pupcraft.dress_gingham": "Gingham Dress",
+  "item.pupcraft.dress_polka": "Polka Dot Dress",
