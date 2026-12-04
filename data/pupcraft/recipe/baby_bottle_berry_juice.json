@@ -1,6 +1,0 @@
-{
-  "type": "pupcraft:baby_bottle_fill",
-  "fluid_name": "pupcraft.fluid.berry_juice",
-  "fluid_amount": 500,
-  "ingredients": [ "minecraft:sweet_berries", "minecraft:sweet_berries", "minecraft:sweet_berries" ]
-}

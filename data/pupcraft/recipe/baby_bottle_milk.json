@@ -1,6 +1,0 @@
-{
-  "type": "pupcraft:baby_bottle_fill",
-  "fluid_name": "pupcraft.fluid.milk",
-  "fluid_amount": 500,
-  "ingredients": [ "minecraft:milk_bucket" ]
-}
