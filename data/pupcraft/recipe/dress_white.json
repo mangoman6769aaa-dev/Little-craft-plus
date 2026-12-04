@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " F ",
+    "FFF",
+    "FFF"
+  ],
+  "key": {
+    "F": "pupcraft:fabric"
+  },
+  "result": {
+    "id": "pupcraft:dress_white",
+    "count": 1
+  }
+}

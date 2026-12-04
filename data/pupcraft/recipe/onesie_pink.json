@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "pupcraft:onesie_white",
+    "minecraft:pink_dye"
+  ],
+  "result": {
+    "id": "pupcraft:onesie_pink",
+    "count": 1
+  }
+}
