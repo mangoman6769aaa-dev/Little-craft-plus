@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "puponesies:onesie_blue",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "puponesies:onesie_stars",
+    "count": 1
+  }
+}

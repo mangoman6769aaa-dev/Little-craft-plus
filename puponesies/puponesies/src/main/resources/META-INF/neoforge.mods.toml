@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="puponesies"
+version="1.0.0"
+displayName="PupOnesies"
+authors="PupCraft"
+description='''Cozy onesies in lots of colours and designs (worn in the chest slot) for PupCraft and friends. Works on its own.'''
+
+[[dependencies.puponesies]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.3.0.1-beta,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.puponesies]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.3]"
+    ordering="NONE"
+    side="BOTH"

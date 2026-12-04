@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "puponesies:onesie_mint",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "puponesies:onesie_creeper",
+    "count": 1
+  }
+}
