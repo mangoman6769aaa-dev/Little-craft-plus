@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": { "P": "pupcraft:plastic", "S": "minecraft:stick" },
+  "pattern": [
+    "P  ",
+    "PPP",
+    "S S"
+  ],
+  "result": { "id": "pupcraft:high_chair" }
+}

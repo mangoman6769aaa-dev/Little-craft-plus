@@ -1,0 +1,5 @@
+Add these lines to assets/pupcraft/lang/en_us.json (mind the commas):
+
+  "block.pupcraft.high_chair": "High Chair",
+  "pupcraft.fluid.milk": "Milk",
+  "pupcraft.fluid.berry_juice": "Berry Juice",
