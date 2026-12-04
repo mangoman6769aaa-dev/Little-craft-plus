@@ -1,13 +1,38 @@
-# Build PupCraft on GitHub (no local setup)
+plugins {
+    id 'java'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
 
-Needs your mod's SOURCE project (the one with build.gradle and gradlew), not just the jar.
+version = mod_version
+group = mod_group_id
 
-1. Create a GitHub repo and push your project source to it.
-2. Copy `.github/workflows/build.yml` from this folder into the same path in your repo.
-3. Upload `pupcraft-patch-v3.zip` as-is (do NOT unzip it) to the repo root. The workflow unzips and applies it.
-4. Do the 5 small edits in INSTALL.md (registry init, renderer, creative tab, pose mixin, lang lines).
-   These touch your own files, so they can't be automated.
-5. Push. Open the repo's Actions tab, pick the run, and download the `pupcraft-jar` artifact.
-6. Put the jar from build/libs in your NeoForge mods folder (Minecraft 1.21.11).
+base {
+    archivesName = mod_id
+}
 
-If the build fails, open the failed step in Actions, copy the error text here, and I'll fix it.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+    mavenLocal()
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
