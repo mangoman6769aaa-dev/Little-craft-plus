@@ -1,8 +1,7 @@
-name: Build PupCraft
+name: Build
 
 on:
   push:
-  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -16,30 +15,37 @@ jobs:
           distribution: temurin
           java-version: 25
 
-      # Installs Gradle itself, so the repo does not need gradlew / gradle/wrapper files.
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
 
-      # Put pupcraft-patch-v3.zip in the repo root (one file, no 100-file limit). It is unzipped and applied here.
+      - name: Find the Gradle project folder
+        run: |
+          echo "Repo contents:"; ls -la
+          DIR=$(find . -maxdepth 3 \( -name build.gradle -o -name build.gradle.kts \) -not -path './.git/*' | head -1 | xargs -r dirname)
+          if [ -z "$DIR" ]; then
+            echo "::error::No build.gradle found anywhere in this repo. Upload the mod source project (build.gradle, gradle.properties, src/)."
+            exit 1
+          fi
+          echo "Project folder: $DIR"
+          echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
+
+      # Optional: if pupcraft-patch-v3.zip is next to build.gradle (or in repo root), apply it.
       - name: Apply patch zip if present
         run: |
-          if [ -f pupcraft-patch-v3.zip ]; then
-            unzip -q pupcraft-patch-v3.zip -d /tmp/patch
-            mkdir -p src/main/java src/main/resources
-            cp -r /tmp/patch/pupcraft-patch-v3/java/. src/main/java/
-            cp -r /tmp/patch/pupcraft-patch-v3/resources/. src/main/resources/
+          Z=$(find . -maxdepth 3 -name 'pupcraft-patch-v3.zip' | head -1)
+          if [ -n "$Z" ]; then
+            unzip -q "$Z" -d /tmp/patch
+            mkdir -p "$PROJECT_DIR/src/main/java" "$PROJECT_DIR/src/main/resources"
+            cp -r /tmp/patch/pupcraft-patch-v3/java/. "$PROJECT_DIR/src/main/java/"
+            cp -r /tmp/patch/pupcraft-patch-v3/resources/. "$PROJECT_DIR/src/main/resources/"
           fi
 
-      - name: Show project layout (helps debugging)
-        run: |
-          ls -la
-          ls gradle.properties src/main 2>&1 || true
-
       - name: Build
+        working-directory: ${{ env.PROJECT_DIR }}
         run: gradle build --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pupcraft-jar
-          path: build/libs/*.jar
+          name: mod-jar
+          path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
