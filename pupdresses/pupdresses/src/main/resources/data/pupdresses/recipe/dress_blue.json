@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "pupdresses:dress_white",
+    "minecraft:light_blue_dye"
+  ],
+  "result": {
+    "id": "pupdresses:dress_blue",
+    "count": 1
+  }
+}

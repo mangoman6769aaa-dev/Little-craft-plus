@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="pupdresses"
+version="1.0.0"
+displayName="PupDresses"
+authors="PupCraft"
+description='''Cute dresses in lots of colours and designs (worn in the chest slot) for PupCraft and friends. Works on its own.'''
+
+[[dependencies.pupdresses]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.3.0.1-beta,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.pupdresses]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.3]"
+    ordering="NONE"
+    side="BOTH"

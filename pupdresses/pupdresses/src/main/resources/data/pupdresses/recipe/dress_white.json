@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" W ", "WWW", "WWW"],
+  "key": { "W": "minecraft:white_wool" },
+  "result": { "id": "pupdresses:dress_white", "count": 1 }
+}
